@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="404 | Red Bloom" />
+  <title>404 | Red Bloom</title>
+  <style>
+    :root {
+      --bg-main: #060607;
+      --bg-deep: #0b0b0e;
+      --shell: rgba(12, 12, 16, 0.78);
+      --shell-line: rgba(185, 24, 54, 0.14);
+      --text: #f5f5f7;
+      --text-soft: #b3b3bf;
+      --text-faint: #858592;
+      --red: #b10f35;
+      --red-deep: #720a22;
+      --red-bright: #e11d48;
+      --red-soft: #f06a8d;
+      --line: rgba(255, 255, 255, 0.06);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      --radius-xl: 34px;
+      --transition: 260ms ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(8, 8, 12, 0.62), rgba(4, 4, 7, 0.86)),
+        radial-gradient(circle at top left, rgba(225, 29, 72, 0.11), transparent 24%),
+        radial-gradient(circle at top right, rgba(177, 15, 53, 0.08), transparent 25%),
+        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 28%),
+        linear-gradient(180deg, #0b0b0d 0%, #070709 52%, #030304 100%);
+      overflow-x: hidden;
+      position: relative;
+      letter-spacing: -0.01em;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0.012)),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.01) 0px,
+          rgba(255, 255, 255, 0.01) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+      opacity: 0.12;
+      mix-blend-mode: soft-light;
+      animation: screenBreath 5.5s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 30%, rgba(225, 29, 72, 0.09), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(177, 15, 53, 0.1), transparent 32%);
+      z-index: 0;
+    }
+
+    @keyframes screenBreath {
+      0%, 100% { opacity: 0.09; }
+      50% { opacity: 0.15; }
+    }
+
+    .error-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .error-card {
+      position: relative;
+      width: min(92vw, 920px);
+      padding: clamp(2rem, 4vw, 3.25rem);
+      border-radius: 38px;
+      border: 1px solid var(--shell-line);
+      background: linear-gradient(180deg, rgba(17, 17, 22, 0.84) 0%, rgba(8, 8, 12, 0.9) 100%);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .error-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 0%, rgba(225, 29, 72, 0.09), transparent 24%),
+        radial-gradient(circle at 86% 14%, rgba(177, 15, 53, 0.07), transparent 24%);
+      z-index: 0;
+    }
+
+    .error-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.35), transparent 88%);
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .error-code-wrap,
+    .error-kicker,
+    .error-title,
+    .error-copy,
+    .error-actions,
+    .error-footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .error-code-wrap {
+      display: inline-block;
+      position: relative;
+      isolation: isolate;
+      margin-bottom: 0.8rem;
+    }
+
+    .error-code-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -18% -6% -12% -6%;
+      background:
+        radial-gradient(circle at 55% 45%, rgba(225, 29, 72, 0.26), transparent 38%),
+        radial-gradient(circle at 30% 50%, rgba(255,255,255,0.08), transparent 32%);
+      filter: blur(26px);
+      opacity: 0.95;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .error-code-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 8% -1% 14% -1%;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,0.08) 0px,
+          rgba(255,255,255,0.08) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      opacity: 0.14;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 3;
+      animation: titleScanline 6.5s linear infinite;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.95) 80%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.95) 20%, rgba(0,0,0,0.95) 80%, transparent 100%);
+    }
+
+    @keyframes titleScanline {
+      0% { transform: translateY(-2px); opacity: 0.08; }
+      50% { transform: translateY(2px); opacity: 0.17; }
+      100% { transform: translateY(-2px); opacity: 0.08; }
+    }
+
+    .error-code {
+      font-size: clamp(4.8rem, 15vw, 8.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.08em;
+      font-weight: 900;
+      font-style: italic;
+      color: #fff7fa;
+      position: relative;
+      display: inline-block;
+      z-index: 2;
+      text-shadow:
+        0 0 1px rgba(255,255,255,0.75),
+        0 0 18px rgba(255,255,255,0.06),
+        0 12px 28px rgba(0, 0, 0, 0.34);
+    }
+
+    .error-code::after {
+      content: "";
+      position: absolute;
+      inset: 18% 0 20% 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.16) 48%, transparent 100%);
+      opacity: 0.24;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: titleSheen 5.4s ease-in-out infinite;
+      z-index: 4;
+    }
+
+    @keyframes titleSheen {
+      0%, 100% { transform: translateX(-2%) scaleX(0.98); opacity: 0.14; }
+      50% { transform: translateX(1.5%) scaleX(1.01); opacity: 0.28; }
+    }
+
+    .error-code.glitching::before,
+    .error-code.glitching::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.9;
+      z-index: 5;
+    }
+
+    .error-code.glitching::before {
+      color: rgba(225, 29, 72, 0.76);
+      transform: translate(3px, -1px);
+      clip-path: polygon(0 0, 100% 0, 100% 38%, 0 48%);
+      filter: blur(0.35px);
+    }
+
+    .error-code.glitching::after {
+      color: rgba(255,255,255,0.78);
+      transform: translate(-3px, 1px);
+      clip-path: polygon(0 58%, 100% 48%, 100% 100%, 0 100%);
+      filter: blur(0.25px);
+    }
+
+    .error-code span {
+      position: relative;
+      color: var(--red-bright);
+      text-shadow:
+        0 0 1px rgba(255, 160, 190, 0.85),
+        0 0 16px rgba(225, 29, 72, 0.34),
+        0 0 34px rgba(225, 29, 72, 0.22),
+        0 10px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .error-code .bloom-static {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      mix-blend-mode: screen;
+      opacity: 0;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255,255,255,0.12) 8%,
+          transparent 16%,
+          rgba(225,29,72,0.14) 28%,
+          transparent 40%,
+          rgba(255,255,255,0.10) 52%,
+          transparent 66%,
+          rgba(225,29,72,0.12) 78%,
+          transparent 100%
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(255,255,255,0.07) 0px,
+          rgba(255,255,255,0.07) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      filter: blur(0.15px);
+      animation: bloomStaticIdle 4.2s steps(2) infinite;
+    }
+
+    .error-code.glitching .bloom-static {
+      opacity: 0.9;
+      animation: bloomStaticBurst 220ms steps(3) 1;
+    }
+
+    @keyframes bloomStaticIdle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-0.5px); }
+      50% { transform: translateX(0.75px); }
+      75% { transform: translateX(-0.25px); }
+    }
+
+    @keyframes bloomStaticBurst {
+      0% {
+        opacity: 0.18;
+        transform: translateX(-2px) skewX(-1deg);
+      }
+      35% {
+        opacity: 0.95;
+        transform: translateX(2px) skewX(1deg);
+      }
+      65% {
+        opacity: 0.7;
+        transform: translateX(-1px) skewX(-0.6deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(0) skewX(0deg);
+      }
+    }
+
+    .error-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.76rem;
+      color: var(--red-soft);
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+
+    .error-title {
+      font-size: clamp(2rem, 5.8vw, 4rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      margin-bottom: 1rem;
+      color: var(--text);
+    }
+
+    .error-copy {
+      max-width: 640px;
+      margin: 0 auto 2rem;
+      font-size: 1.02rem;
+      line-height: 1.85;
+      color: var(--text-soft);
+    }
+
+    .error-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 170px;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition:
+        transform var(--transition),
+        background var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        box-shadow var(--transition);
+      font-weight: 700;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.14), transparent);
+      transform: translateX(-140%);
+      transition: transform 0.6s ease;
+    }
+
+    .btn:hover::before {
+      transform: translateX(140%);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, rgba(177, 15, 53, 0.92), rgba(105, 10, 31, 0.96));
+      border: 1px solid rgba(255,255,255,0.07);
+      box-shadow: 0 10px 22px rgba(177, 15, 53, 0.2);
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(225, 29, 72, 0.22);
+      background: rgba(225, 29, 72, 0.06);
+    }
+
+    .error-footer {
+      font-size: 0.92rem;
+      color: var(--text-faint);
+      line-height: 1.7;
+    }
+
+    .error-line {
+      display: inline-block;
+      margin-top: 0.5rem;
+      color: rgba(255,255,255,0.48);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .error-card {
+        padding: 1.7rem 1.15rem;
+        border-radius: 24px;
+      }
+
+      .error-copy {
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="error-shell">
+    <section class="error-card" aria-labelledby="error-title">
+      <div class="error-code-wrap">
+        <div class="error-code" data-text="404">4<span>0</span>4<span class="bloom-static" aria-hidden="true"></span></div>
+      </div>
+
+      <div class="error-kicker">Red Bloom</div>
+
+      <h1 class="error-title" id="error-title">
+        This page slipped into the dark.
+      </h1>
+
+      <p class="error-copy">
+        The signal cuts out sometimes. The path back home still doesn't.
+      </p>
+
+      <div class="error-actions">
+        <a class="btn btn-primary" href="index.html">Return home</a>
+        <a class="btn btn-secondary" href="https://github.com/z31nnx" target="_blank" rel="noopener noreferrer">Open GitHub</a>
+      </div>
+
+      <p class="error-footer">
+        404 failure. Clean recovery.
+        <br />
+        <span class="error-line">status: page_not_found</span>
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const errorCode = document.querySelector('.error-code');
+    let glitchIntervalId = null;
+
+    function pulseGlitch() {
+      if (!errorCode || prefersReducedMotion) return;
+
+      errorCode.classList.add('glitching');
+
+      const duration = 150 + Math.random() * 140;
+      window.setTimeout(() => {
+        errorCode.classList.remove('glitching');
+      }, duration);
+    }
+
+    if (!prefersReducedMotion && errorCode) {
+      glitchIntervalId = window.setInterval(() => {
+        if (Math.random() > 0.42) pulseGlitch();
+      }, 2800);
+    }
+
+    window.addEventListener('pagehide', () => {
+      if (glitchIntervalId) window.clearInterval(glitchIntervalId);
+    });
+  </script>
+</body>
+</html>
