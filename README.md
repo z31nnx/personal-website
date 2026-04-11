@@ -1,6 +1,6 @@
-# Red Bloom
+# Personal Portfolio / Red Bloom
 <p align="center">
-  <img src="./frontend/assets/images/bug_banner.jpg" alt="Red Bloom banner" width="100%" />
+  <img src="./diagrams/site-diagram.jpg" alt="Red Bloom site architecture diagram" width="100%" />
 </p>
 
 <p align="center">
@@ -20,11 +20,6 @@ my technical progression in cloud computing and cybersecurity, and my creative i
 The site is themed around the **spider lily**, with a visual language centered on **black** and **crimson red**, which is where the name **Red Bloom** comes from. I wanted it to feel vivid, intentional, and creative, not just as a portfolio, but as an extension of how I want my work to be presented.
 
 ### Site link: [z31nnx.com](https://z31nnx.com)
-
-# Architecture Diagram
-<p align="center">
-  <img src="./diagrams/site-diagram.jpg" alt="Red Bloom site architecture diagram" width="100%" />
-</p>
 
 ## Capabilities & Features
 
