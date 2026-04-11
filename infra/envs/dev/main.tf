@@ -1,9 +1,10 @@
 module "frontend_bucket" {
-  source        = "../../modules/s3_bucket"
-  bucket_name   = var.bucket_name
-  versioning    = var.versioning
-  force_destroy = var.force_destroy
-  objects       = var.objects
+  source              = "../../modules/s3_bucket"
+  bucket_name         = var.bucket_name
+  versioning          = var.versioning
+  force_destroy       = var.force_destroy
+  objects             = var.objects
+  block_public_access = var.block_public_access
 
   bucket_policy = [
     {
@@ -40,6 +41,7 @@ module "certificate" {
 
 module "waf" {
   source                     = "../../modules/waf"
+  description                = var.description
   waf_name                   = var.waf_name
   metric_name                = var.metric_name
   cloudwatch_metrics_enabled = var.cloudwatch_metrics_enabled

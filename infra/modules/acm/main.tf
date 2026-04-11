@@ -5,6 +5,9 @@ resource "aws_acm_certificate" "cert" {
   lifecycle {
     create_before_destroy = true
   }
+  tags = {
+    Name = "${var.prefix}-acm"
+  }
 }
 
 data "aws_route53_zone" "zone" {

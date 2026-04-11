@@ -1,5 +1,5 @@
 data "aws_route53_zone" "domain" {
-  name = var.domain
+  name = local.domain
 }
 
 resource "aws_cloudfront_origin_access_control" "default" {

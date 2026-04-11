@@ -14,9 +14,6 @@ variable "managedby" {
   type = string
 }
 
-variable "dns" {
-  type = string
-}
 variable "waf_name" {
   type = string
 }
@@ -95,25 +92,6 @@ variable "block_public_access" {
     ignore_public_acls      = true
     restrict_public_buckets = true
   }
-}
-
-variable "bucket_policy" {
-  type = list(object({
-    sid     = string
-    effect  = string
-    actions = list(string)
-    principals = object({
-      type        = string
-      identifiers = list(string)
-    })
-    resources = optional(list(string))
-    condition = optional(list(object({
-      test     = string
-      variable = string
-      values   = list(string)
-    })))
-  }))
-  default = []
 }
 
 variable "objects" {
